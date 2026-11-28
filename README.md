@@ -1,5 +1,7 @@
 # Track Sound
 
+![Track Sound interface screenshot](images/README-interface.png)
+
 A standalone CSP Lua app for making distant cars more audible from trackside TV/replay cameras. 
 
 Enable **Track Sound** in CSP's Lua apps and open its app window. Both settings
