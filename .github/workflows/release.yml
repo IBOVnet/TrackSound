@@ -1,0 +1,29 @@
+name: Create Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create release structure
+        run: |
+          mkdir -p release/assettocorsa/apps/lua/TrackSound
+          cp -r * release/assettocorsa/apps/lua/TrackSound/ || true
+          rm -rf release/assettocorsa/apps/lua/TrackSound/release
+          rm -rf release/assettocorsa/apps/lua/TrackSound/.git*
+          cd release && zip -r ../TrackSound-${{ github.ref_name }}.zip .
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: TrackSound-${{ github.ref_name }}.zip
